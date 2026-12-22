@@ -112,7 +112,7 @@ fn query_local_session_locked() -> Option<bool> {
     } else {
         None
     };
-    if !buffer.0.is_null() {
+    if ok && !buffer.0.is_null() {
         // SAFETY: buffer 来自 WTSQuerySessionInformationW，只能由 WTSFreeMemory 释放。
         unsafe { WTSFreeMemory(buffer.0 as *mut core::ffi::c_void) };
     }
